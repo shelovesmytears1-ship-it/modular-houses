@@ -178,34 +178,21 @@
       overflow: hidden;
     }
 
-    /* ── Hero background image slot ── */
+    /* ── Hero background video slot ── */
     .hero-bg {
       position: absolute;
       inset: 0;
       z-index: 0;
-
-      /*
-        ┌─────────────────────────────────────────────────────────────┐
-        │  IMAGE PROMPT FOR HERO:                                     │
-        │  "Modern modular house at dusk surrounded by tall dark pine │
-        │  forest in Poland, warm amber-gold light glowing from large │
-        │  floor-to-ceiling windows, flat roof with cantilevered      │
-        │  overhang, black charcoal wood cladding, minimalist         │
-        │  Scandinavian architecture, ultra-wide cinematic shot,      │
-        │  deep blue-purple evening sky, misty atmosphere, gravel     │
-        │  path, no people, photorealistic, 16:9"                     │
-        │                                                             │
-        │  Replace the gradient below with:                           │
-        │  background-image: url('images/hero.jpg');                  │
-        └─────────────────────────────────────────────────────────────┘
-      */
-      background-image:
-        linear-gradient(to top, var(--black) 0%, rgba(10,11,9,0.15) 50%, transparent 75%),
-        url('images/hero.png');
-      background-size: cover;
-      background-position: center;
       /* Slow zoom animation */
       animation: heroZoom 18s var(--ease-in-out-str) forwards;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* removed z-index: -1 to prevent being completely hidden */
     }
     @keyframes heroZoom {
       from { transform: scale(1.06); }
@@ -218,8 +205,9 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to top, var(--black) 0%, rgba(10,11,9,0.55) 40%, transparent 75%),
-        linear-gradient(to right, rgba(10,11,9,0.4) 0%, transparent 60%);
+        linear-gradient(to top, var(--black) 0%, rgba(10,11,9,0.65) 45%, transparent 80%),
+        linear-gradient(to right, rgba(10,11,9,0.5) 0%, transparent 60%);
+      pointer-events: none;
     }
 
     /* Subtle amber glow bottom center — simulates interior light */
@@ -1428,7 +1416,12 @@
        HERO
   ══════════════════════════════════════════════════════════════ -->
   <section id="hero" aria-label="Główny baner">
-    <div class="hero-bg" role="img" aria-label="Nowoczesny dom modułowy o zmierzchu w lesie"></div>
+    <div class="hero-bg" aria-label="Nowoczesny dom modułowy o zmierzchu w lesie">
+      <video class="hero-video" autoplay loop muted playsinline>
+        <source src="video/vidos.mp4" type="video/mp4" />
+        <source src="video/vidos.MOV" type="video/quicktime" />
+      </video>
+    </div>
 
     <div class="hero-content">
       <div class="hero-rule"></div>
